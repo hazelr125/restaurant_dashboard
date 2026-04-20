@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Insight Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="bg-[#CCCACC] font-['Montserrat']">
+
+    <header class="bg-[#081849] text-white p-6 shadow-lg flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-[#893172] rounded-lg flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">Restaurant Insight Dashboard</h1>
+        </div>
+        <div class="text-sm opacity-70">Analytics Engine v1.0</div>
+    </header>
+
+    <main class="container mx-auto mt-8 p-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <section class="lg:col-span-5 bg-[#ECDFD2] rounded-xl shadow-xl p-8 border border-[#CCCACC]">
+                <h2 class="text-[#081849] text-2xl font-bold mb-6">Restaurant Parameters</h2>
+                <form id="predictionForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-[#5F3475] mb-2">Location</label>
+                        <select name="location" class="w-full p-3 rounded-md border border-[#CCCACC] focus:ring-2 focus:ring-[#213885] outline-none">
+                            <option>Banashankari</option>
+                            <option>Bannerghatta Road</option>
+                            <option>Indiranagar</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-[#5F3475] mb-2">Online Order</label>
+                            <select name="online_order" class="w-full p-3 rounded-md border border-[#CCCACC]">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-[#5F3475] mb-2">Book Table</label>
+                            <select name="book_table" class="w-full p-3 rounded-md border border-[#CCCACC]">
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-[#5F3475] mb-2">Approx Cost (for two)</label>
+                        <input type="number" name="cost" placeholder="e.g. 800" class="w-full p-3 rounded-md border border-[#CCCACC]">
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-[#213885] hover:bg-[#081849] text-white font-bold py-4 rounded-lg transition duration-300 transform hover:scale-[1.02] shadow-md">
+                        PREDICT RATING
+                    </button>
+                    <p id="formMessage" class="hidden text-sm font-semibold"></p>
+                </form>
+            </section>
+
+            <section class="lg:col-span-7 space-y-6">
+                <div class="bg-white rounded-xl shadow-xl p-8 border-t-8 border-[#893172]">
+                    <div id="loadingState" class="hidden flex flex-col items-center py-10">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5F3475]"></div>
+                        <p class="mt-4 text-[#5F3475]">Analyzing data patterns...</p>
+                    </div>
+
+                    <div id="resultsContent" class="text-center">
+                        <h3 class="text-[#5F3475] uppercase tracking-widest text-sm font-bold mb-2">Predicted Rating</h3>
+                        <div class="text-7xl font-bold text-[#081849] mb-4" id="ratingValue">0.0</div>
+                        <div class="flex justify-center mb-6" id="starRating">
+                            </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left mt-8">
+                            <div class="p-4 bg-[#ECDFD2] rounded-lg border border-[#CCCACC]">
+                                <h4 class="font-bold text-[#893172] mb-2 italic">Analysis Insights</h4>
+                                <ul class="text-sm space-y-2 text-[#213885]" id="insightList">
+                                    <li>• Location impact: High</li>
+                                    <li>• Online presence: Neutral</li>
+                                </ul>
+                            </div>
+                            <div class="p-4 bg-[#ECDFD2] rounded-lg border border-[#CCCACC]">
+                                <h4 class="font-bold text-[#893172] mb-2 italic">Recommendations</h4>
+                                <ul class="text-sm space-y-2 text-[#213885]" id="recList">
+                                    <li>• Consider table booking</li>
+                                    <li>• Optimize menu pricing</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
